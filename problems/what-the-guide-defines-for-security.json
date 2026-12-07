@@ -1,0 +1,75 @@
+{
+  "id": "what-the-guide-defines-for-security",
+  "number": 4,
+  "title": "What Security Does the Guide Define?",
+  "difficulty": "Medium",
+  "concepts": [
+    "modbus-tcp-basics",
+    "modbus-defense-in-depth"
+  ],
+  "tags": [
+    "access-control",
+    "specification"
+  ],
+  "statement_md": "A colleague says: \"Modbus/TCP is secured by its own spec, so we don't need anything else.\"\n\nYou have the Modbus/TCP implementation guide in front of you. Decide what it actually defines.",
+  "hints": [
+    "Look at the section titled *Access Control Module* (4.2.3) and at section 4.1 about the listening port.",
+    "Ask of each option: is it a mechanism inside the message, or a rule about which *connections* are accepted?"
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Select every item the guide defines.",
+      "type": "multi",
+      "options": [
+        "An authorized-IP-address list for incoming connections",
+        "A client password in the request",
+        "Encryption of the message",
+        "Mandatory listening on TCP port 502 by default",
+        "An integrity check field in the MBAP header"
+      ],
+      "answer": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "b",
+      "label": "In the guide's access-control (security) mode, what happens to a connection from an IP address the user did not configure?",
+      "type": "choice",
+      "options": [
+        "It is closed",
+        "It is accepted and logged",
+        "It is challenged for a password",
+        "It is routed to a honeypot"
+      ],
+      "answer": 0
+    }
+  ],
+  "solution_md": "## Why\n\nSection 4.2.3 describes an **Access Control Module**: a list of authorized remote IP addresses. In the optional security mode, a connection from an address that was not configured is **closed**. Section 4.1 makes listening on **port 502** mandatory by default. A search of the guide finds no authentication of the client's identity, no encryption and no integrity check, and the MBAP header has only the four fields from section 3.1.3.\n\n## Why it matters\n\nThe only protection the guide defines decides by **where a connection comes from** (its IP address), never by **who or what is sending the message**. Anyone or anything using an authorized address is trusted completely. That is why segmentation and allow-lists are necessary but not sufficient, which is the theme of the next problems.\n\n## Common mistakes\n\n- Treating \"access control\" as authentication. An IP list authenticates nothing about the sender.\n- Assuming the absence of a feature in the guide means the guide forbids it. It simply does not define it.\n\n## Takeaway\n\nThe spec gives you an address filter. Everything else (identity, integrity, secrecy) has to come from elsewhere.",
+  "examples": [
+    {
+      "title": "The specification itself",
+      "source_title": "MODBUS Messaging on TCP/IP Implementation Guide V1.0b (Modbus-IDA, 2006)",
+      "url": "https://modbus.org/modbus-specifications",
+      "ref": "references/markdown/real-world-cases.md#modbus-tcp-guide",
+      "accessed": "2026-12-07",
+      "what_happened": "Section 4.2.3 describes the IP allow-list; section 4.1 mandates port 502; the header in 3.1.3 has no credential or integrity field.",
+      "why_it_matters": "This is the primary source for what Modbus/TCP does and does not provide."
+    },
+    {
+      "source_title": "CISA ICS alert IR-ALERT-H-16-056-01, Cyber-Attack Against Ukrainian Critical Infrastructure",
+      "url": "https://cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "ref": "references/markdown/real-world-cases.md#ukraine-2015",
+      "accessed": "2026-12-07",
+      "title": "Why address-based trust is not enough",
+      "what_happened": "In December 2015 external actors remotely operated breakers using remote administration tools or remote ICS client software over VPN connections, after obtaining legitimate credentials beforehand (CISA alert). CISA's advice includes strong multi-factor authentication, limited remote access and isolating ICS networks.",
+      "why_it_matters": "Access that looks legitimate to the network passes address-based checks. The alert's recommendations add identity controls the protocol lacks."
+    }
+  ],
+  "references": [
+    "references/markdown/sample-modbus-basics.md",
+    "references/markdown/real-world-cases.md#modbus-tcp-guide",
+    "references/markdown/real-world-cases.md#ukraine-2015"
+  ]
+}

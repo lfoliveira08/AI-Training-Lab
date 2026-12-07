@@ -1,0 +1,80 @@
+{
+  "id": "build-modbus-write-frame",
+  "number": 3,
+  "title": "Build the Write Frame",
+  "difficulty": "Easy",
+  "concepts": [
+    "modbus-tcp-basics"
+  ],
+  "tags": [
+    "frame",
+    "function-codes",
+    "write"
+  ],
+  "statement_md": "You want to set holding register **105** to the value **9999** using function code `0x06` (Write Single Register). Use transaction ID 2 and unit ID 1.\n\nThe PDU for `0x06` is: function code (1 byte) + register address (2 bytes) + value (2 bytes).\n\n**Constraints**\n- Big-endian.\n- Give the value 9999 in hexadecimal (`0x270F` and `270F` both work).",
+  "hints": [
+    "Total frame = 7-byte MBAP header + the PDU. How long is the PDU?",
+    "Length counts the unit ID plus the PDU, not the header's first six bytes.",
+    "9999 = 39*256 + 15."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Total frame length in bytes (decimal)",
+      "type": "number",
+      "answer": 12
+    },
+    {
+      "id": "b",
+      "label": "Value of the MBAP Length field (decimal)",
+      "type": "number",
+      "answer": 6
+    },
+    {
+      "id": "c",
+      "label": "9999 as hexadecimal",
+      "type": "number",
+      "base": 16,
+      "answer": 9999
+    },
+    {
+      "id": "d",
+      "label": "Which category is function code 0x06?",
+      "type": "choice",
+      "options": [
+        "Read-only",
+        "State-changing (write)",
+        "Diagnostic only",
+        "Authentication"
+      ],
+      "answer": 1
+    }
+  ],
+  "solution_md": "## Why\n\nPDU = 1 (function code) + 2 (address) + 2 (value) = **5 bytes**. The frame is the 7-byte header plus the PDU = **12 bytes**. Length counts the unit ID plus the PDU = 1 + 5 = **6**. Register 105 is `0x0069`; 9999 is `0x270F`. The complete frame:\n\n```\n00 02 00 00 00 06 01 06 00 69 27 0F\n```\n\n`0x06` changes device state, so it is a **write** function.\n\n## Why it matters\n\nThis is the whole attack surface of a Modbus write: twelve bytes, no credentials. If nothing outside the protocol restricts it, any client that can open a TCP connection to the server and send these bytes can change register 105. The message has no field in which the server could ask who you are, because the guide defines none.\n\n## Common mistakes\n\n- Length = 12 (whole frame) instead of 6.\n- Writing the value little-endian (`0F 27`).\n\n## Takeaway\n\nA valid write is tiny and anonymous. Whether it is *allowed* is decided entirely by things outside the protocol: network rules and the PLC's own logic.",
+  "examples": [
+    {
+      "title": "The specification itself",
+      "source_title": "MODBUS Messaging on TCP/IP Implementation Guide V1.0b (Modbus-IDA, 2006)",
+      "url": "https://modbus.org/modbus-specifications",
+      "ref": "references/markdown/real-world-cases.md#modbus-tcp-guide",
+      "accessed": "2026-12-07",
+      "what_happened": "The guide defines the header and port; the only access control it describes (section 4.2.3) is a list of authorized remote IP addresses, not credentials in the message.",
+      "why_it_matters": "The frame you built contains nothing a server could use to verify who sent it."
+    },
+    {
+      "source_title": "Route Fifty, Hackers Tried to Poison a City's Drinking Water Supply (Feb 9, 2021)",
+      "url": "https://www.route-fifty.com/digital-government/2021/02/hackers-tried-poison-citys-supply-drinking-water-officials-say/171957/",
+      "ref": "references/markdown/real-world-cases.md#oldsmar-2021",
+      "accessed": "2026-12-07",
+      "title": "Same class of action: one value changed",
+      "what_happened": "At the Oldsmar, Florida water plant an intruder with remote access changed a sodium hydroxide level from 100 ppm to 11,100 ppm.",
+      "why_it_matters": "It shows how little a single accepted change needs to look like. The article does not say which protocol carried that change, so treat this as an analogy about the kind of action, not a Modbus case."
+    }
+  ],
+  "references": [
+    "references/markdown/sample-modbus-basics.md",
+    "labs/modbus-tcp-basics/README.md",
+    "references/markdown/real-world-cases.md#modbus-tcp-guide",
+    "references/markdown/real-world-cases.md#oldsmar-2021"
+  ]
+}

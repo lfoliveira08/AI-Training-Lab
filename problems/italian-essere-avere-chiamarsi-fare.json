@@ -1,0 +1,68 @@
+{
+  "id": "italian-essere-avere-chiamarsi-fare",
+  "number": 16,
+  "title": "Four Verbs for Introducing Yourself",
+  "difficulty": "Medium",
+  "concepts": ["italian-foundations"],
+  "tags": ["verbs", "present tense", "introductions"],
+  "statement_md": "You are filling in a registration conversation from *Parlo italiano*, Units 1 and 2. Complete each sentence with the right present-tense form.\n\n**Example.** *Io sono Maria* uses *essere* with *io*.\n\n**Constraints.** Subject pronouns are usually dropped in Italian, so read the verb ending carefully.",
+  "hints": [
+    "Italian uses *avere*, not *essere*, to talk about a person's age.",
+    "*Chiamarsi* is reflexive: a small pronoun comes before the verb."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Ahmed introduces himself in the third person: *Lui ___ Ahmed.* Type the two-word form of chiamarsi.",
+      "type": "text",
+      "accept": ["si chiama", "Si chiama"]
+    },
+    {
+      "id": "b",
+      "label": "*Voi ___ stanchi?* (essere)",
+      "type": "choice",
+      "options": ["siete", "sono", "siamo", "sei"],
+      "answer": 0
+    },
+    {
+      "id": "c",
+      "label": "*Loro ___ due figli.* (avere)",
+      "type": "choice",
+      "options": ["hanno", "hanna", "abbiamo", "avete"],
+      "answer": 0
+    },
+    {
+      "id": "d",
+      "label": "*Noi ___ gli operai.* meaning \"We work as factory workers\" (fare)",
+      "type": "choice",
+      "options": ["facciamo", "fate", "fanno", "faccio"],
+      "answer": 0
+    }
+  ],
+  "solution_md": "## Why\n\nParlo italiano Unit 1 (PDF p. 12-13) gives *essere*: sono, sei, è, siamo, siete, sono; *avere*: ho, hai, ha, abbiamo, avete, hanno; *chiamarsi*: mi chiamo, ti chiami, **si chiama**, ci chiamiamo, vi chiamate, si chiamano. Unit 2 (PDF p. 24) gives *fare*: faccio, fai, fa, **facciamo**, fate, fanno, and says to use *fare* + article for jobs (*Faccio il muratore*). So *voi* = *siete*, *loro* = *hanno*, *noi* = *facciamo*.\n\n## Why it matters\n\nThese four verbs carry nearly every introduction: name, state, possession, job. Because the pronoun is usually dropped, the verb ending alone tells the listener who is meant.\n\n## Common mistakes\n\n- Using *sono* for both *io* and *voi* (only *siete* fits *voi*).\n- Forgetting the pronoun *si* in *si chiama*.\n- Mixing *fate* (voi) and *facciamo* (noi).\n\n## Takeaway\n\nLearn the six forms of each verb as a table. Source: references/markdown/italian/parlo-italiano-part1.md, Unit 1 Grammar (PDF p. 12-13) and Unit 2 Grammar (PDF p. 24).",
+  "examples": [
+    {
+      "title": "The course that holds the verb tables",
+      "what_happened": "The FSI Italian FAST course, first published in 1992 by the US Foreign Service Institute, is the other half of the learner's material. The verb tables used here come from the commercial book Parlo italiano, not from the FSI page.",
+      "why_it_matters": "This is an analogy at most: the FSI download page does not mention essere, avere, chiamarsi or fare, so no claim about these verbs is made from it. It is cited only to show what the FSI course is.",
+      "source_title": "FSI Italian FAST Course (download page)",
+      "url": "https://www.fsi-language-courses.org/fsi-italian-fast-course/",
+      "ref": "references/markdown/real-world-cases.md#fsi-italian-fast-course",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Essere and avere in a central bank's Italian text",
+      "what_happened": "Banca d'Italia's FAQ on the new 10 euro note uses forms of essere and avere as auxiliaries, for example Le banconote e monete in euro sono state introdotte il 1 gennaio 2002 and ha iniziato a circolare il 2 maggio 2013.",
+      "why_it_matters": "It shows these two verbs in everyday official Italian, though in the past tense, not in the present-tense uses practised here (age, name, introductions). The page does not contain chiamarsi or fare in the sense taught in the problem.",
+      "source_title": "FAQ - La nuova banconota da 10 euro (Banca d'Italia)",
+      "url": "https://www.bancaditalia.it/compiti/emissione-euro/banconote/faq-10-euro/index.html",
+      "ref": "references/markdown/real-world-cases.md#bancaditalia-faq-10-euro",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/italian-foundations.md",
+    "references/markdown/italian/parlo-italiano-part1.md",
+    "references/markdown/real-world-cases.md#fsi-italian-fast-course"
+  ]
+}

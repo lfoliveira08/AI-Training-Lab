@@ -1,0 +1,79 @@
+{
+  "id": "one-way-gateway-for-upward-data",
+  "number": 11,
+  "title": "One-Way Gateways for Upward Data",
+  "difficulty": "Medium",
+  "concepts": ["purdue-model"],
+  "tags": ["purdue", "one-way-gateway", "data-diode"],
+  "statement_md": "A plant must send hourly production counts from Level 3 up to a Level 4 reporting system. Management insists that nothing from the enterprise side may ever send a command back toward the control network. Your sample reference lists these controls: firewalls with allow-lists, one-way gateways, and no direct internet access. The CISA alert on the 2015 Ukraine attack recommends data diodes for one-way flows, and the Dragos article names a data diode as one option to limit traffic to one direction when securing historian access.\n\n**Example.** A one-way gateway is a device that lets data move in one direction only.\n\n**Constraints.** The sources do not say which direction a data diode must be deployed in. Part c asks you to reason from the stated requirement.",
+  "hints": [
+    "Which requirement is stronger: 'inspect and filter' or 'impossible to send back'?",
+    "A rule can be misconfigured; think about what a one-way device does physically versus by policy.",
+    "Reporting data flows from operations to the enterprise."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Which control best matches the requirement that nothing can send commands back?",
+      "type": "choice",
+      "options": [
+        "A one-way gateway / data diode",
+        "A firewall rule that allows all traffic in both directions",
+        "A VPN from the enterprise into Level 3",
+        "Direct internet access for the reporting system"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "b",
+      "label": "Which Ukraine-alert recommendation uses a data diode?",
+      "type": "choice",
+      "options": [
+        "Providing one-way flows",
+        "Persistent vendor connections",
+        "Wiping HMIs with KillDisk",
+        "Setting scheduled disconnects on UPSs"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "c",
+      "label": "In which direction should the diode allow data to move for this requirement?",
+      "type": "choice",
+      "options": [
+        "From Level 3 up toward Level 4",
+        "From Level 4 down toward Level 3",
+        "Both directions, filtered by the diode",
+        "Directly from Level 4 to Level 0"
+      ],
+      "answer": 0
+    }
+  ],
+  "solution_md": "## Why\n\nThe requirement is that data goes **up** (Level 3 to Level 4) and nothing comes **down**. A one-way gateway or data diode enforces that by design, whereas a bidirectional firewall rule relies on correct configuration. The CISA alert recommends data diodes for one-way flows; Dragos names them as an option for limiting historian traffic to one direction. Part c is reasoning from the stated requirement: neither source states which direction a diode must face in any deployment.\n\n## Why it matters\n\nOne-way flows fit reporting data. If the path cannot carry traffic back, a compromised enterprise machine has no route to send commands, whatever its credentials.\n\n## Common mistakes\n\n- Choosing a filtered two-way path: a filter can be bypassed by misconfiguration, while a one-way device removes the return path.\n- Assuming one-way gateways suit every flow. Anything that needs a reply or a command, for example an operator controlling a PLC, cannot use one.\n- Claiming the sources prescribe the direction. They do not.\n\n## Takeaway\n\nWhen data only needs to travel up the levels, a one-way gateway enforces 'no way back' structurally.",
+  "examples": [
+    {
+      "title": "Data diodes among the recommendations after Ukraine 2015",
+      "what_happened": "After the December 2015 intrusions at three Ukrainian distribution companies, CISA's alert recommended isolating ICS networks from untrusted networks, data diodes for one-way flows, limited operator-controlled remote access and multi-factor authentication where possible.",
+      "why_it_matters": "It is a real recommendation for one-way flows. The alert does not use the term Purdue and does not say which levels the diode should sit between.",
+      "source_title": "CISA ICS alert IR-ALERT-H-16-056-01",
+      "url": "https://cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "ref": "references/markdown/real-world-cases.md#ukraine-2015",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Data diode as an option for historian access",
+      "what_happened": "The Dragos article names a data diode as one option to limit traffic to a single direction when securing historian access.",
+      "why_it_matters": "It ties one-way flow to the upward data case. The article does not say where the diode sits relative to the DMZ.",
+      "source_title": "Enhancing ICS Security with OT Network Segmentation (Dragos)",
+      "url": "https://www.dragos.com/blog/improving-ics-ot-security-perimeters-with-network-segmentation",
+      "ref": "references/markdown/real-world-cases.md#dragos-segmentation-2022",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/purdue-model.md",
+    "references/markdown/sample-ot-segmentation.md",
+    "references/markdown/real-world-cases.md#ukraine-2015",
+    "references/markdown/real-world-cases.md#dragos-segmentation-2022"
+  ]
+}

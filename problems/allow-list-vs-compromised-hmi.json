@@ -1,0 +1,79 @@
+{
+  "id": "allow-list-vs-compromised-hmi",
+  "number": 5,
+  "title": "The Allow-List and the Compromised HMI",
+  "difficulty": "Medium",
+  "concepts": [
+    "modbus-defense-in-depth",
+    "purdue-model"
+  ],
+  "tags": [
+    "allow-list",
+    "remote-access",
+    "threat-model"
+  ],
+  "statement_md": "A PLC accepts Modbus/TCP connections only from the HMI at `10.0.2.5`, exactly as the guide's access-control mode and the segmentation sample recommend (\"port 502 reachable only from the Level 2 HMI\").\n\nAn attacker steals valid remote-access credentials and takes control of the HMI.\n\n**Example.** If the attacker sends `00 09 00 00 00 06 01 06 00 69 27 0F` *from the HMI*, the connection's source address is `10.0.2.5`.",
+  "hints": [
+    "What does the PLC's allow-list actually look at?",
+    "Think about which controls address *identity and remote access* rather than network location. The CISA recommendations are a good list."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Does the IP allow-list stop the attacker's writes?",
+      "type": "choice",
+      "options": [
+        "Yes, only the HMI address is allowed",
+        "No, the traffic comes from the authorized address",
+        "Only for function codes above 0x06",
+        "Yes, if the port is changed to 5020"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "b",
+      "label": "Which controls from the CISA Ukraine alert reduce this risk? Select all that apply.",
+      "type": "multi",
+      "options": [
+        "Strong multi-factor authentication for remote access",
+        "Limited, operator-controlled remote access (no persistent vendor connections)",
+        "Application whitelisting on HMI computers",
+        "Increasing the TCP window size",
+        "Turning off logging on the HMI"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "solution_md": "## Why\n\nThe allow-list checks the **source address** of the connection. The attacker's commands arrive **from the authorized HMI**, so they match the rule exactly, and Modbus has no field with which the PLC could tell the operator from an intruder. The allow-list cannot stop this attack by construction.\n\nWhat helps is controlling **how someone gets control of the HMI**: multi-factor authentication, limited and operator-controlled remote access, and application whitelisting on HMI computers are all recommendations in the CISA alert. Changing the port number or the TCP window size affects neither.\n\n## Why it matters\n\nThis is the central lesson of defense in depth: a control that decides by *location* fails against someone who has taken over a trusted location. You need controls at the identity layer (who may use the HMI), at the host layer (what may run on it), and beyond.\n\n## Common mistakes\n\n- \"Segmentation solved it\": segmentation reduced who can reach the PLC, and the attacker is now one of them.\n- Hiding the service on another port. Scanning finds it, and it does not address the compromised HMI.\n\n## Takeaway\n\nAllow-lists protect against *other* hosts, not against a trusted host that has been taken over.",
+  "examples": [
+    {
+      "source_title": "CISA ICS alert IR-ALERT-H-16-056-01, Cyber-Attack Against Ukrainian Critical Infrastructure",
+      "url": "https://cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "ref": "references/markdown/real-world-cases.md#ukraine-2015",
+      "accessed": "2026-12-07",
+      "title": "Ukraine power grid, December 23, 2015",
+      "what_happened": "Remote cyber intrusions at three regional distribution companies caused outages for about 225,000 customers. External actors remotely operated breakers using existing remote administration tools or remote ICS client software over VPN connections; the companies believe the actors had obtained legitimate credentials beforehand. CISA recommends strong multi-factor authentication where possible, limited operator-controlled remote access, and application whitelisting on HMI computers.",
+      "why_it_matters": "The commands came through a legitimate remote path, the situation this problem describes. The page does not give the Modbus detail of these systems, so this is a pattern, not a Modbus proof."
+    },
+    {
+      "source_title": "Route Fifty, Hackers Tried to Poison a City's Drinking Water Supply (Feb 9, 2021)",
+      "url": "https://www.route-fifty.com/digital-government/2021/02/hackers-tried-poison-citys-supply-drinking-water-officials-say/171957/",
+      "ref": "references/markdown/real-world-cases.md#oldsmar-2021",
+      "accessed": "2026-12-07",
+      "title": "Oldsmar, Florida water plant, February 2021",
+      "what_happened": "An intruder with remote access to the plant's computer system opened the software functions that control water treatment and changed the sodium hydroxide level. An operator noticed and reversed it; supervisors also sometimes view operators' screens remotely, which is why the first mouse movement did not alarm the operator.",
+      "why_it_matters": "Remote access to a trusted workstation was enough to act on the process. The article does not say how access was obtained, so no specific tool is claimed here."
+    }
+  ],
+  "references": [
+    "references/markdown/sample-ot-segmentation.md",
+    "references/markdown/real-world-cases.md#modbus-tcp-guide",
+    "references/markdown/real-world-cases.md#ukraine-2015",
+    "references/markdown/real-world-cases.md#oldsmar-2021",
+    "topics/modbus-defense-in-depth.md"
+  ]
+}

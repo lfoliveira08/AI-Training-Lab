@@ -1,0 +1,81 @@
+{
+  "id": "italian-greeting-lei-or-tu",
+  "number": 15,
+  "title": "Come Sta? Choosing Lei or Tu",
+  "difficulty": "Medium",
+  "concepts": [
+    "italian-foundations"
+  ],
+  "tags": [
+    "greetings",
+    "formal",
+    "stare"
+  ],
+  "statement_md": "You meet your landlady, Signora Rossi, whom you do not know well, in the morning. Later you meet a friend your own age. Use the FSI Preliminary Lesson and the Lesson II notes on greetings.\n\n**Example.** *Buongiorno, signora* is a polite daytime greeting.\n\n**Constraints.** Signora Rossi is addressed with the polite *Lei*.",
+  "hints": [
+    "*Sta* and *sto* are forms of one verb, *stare*, and the form follows the person.",
+    "The informal word *ciao* is tied to one way of addressing a person."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "How do you ask Signora Rossi how she is?",
+      "type": "choice",
+      "options": [
+        "Come sta?",
+        "Come stai?",
+        "Come sto?",
+        "Ciao, come stai?"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "b",
+      "label": "With whom is *ciao* used, according to the FSI notes?",
+      "type": "choice",
+      "options": [
+        "Someone you address with tu",
+        "Anyone, at any time",
+        "Only people you address with Lei",
+        "Only in the evening"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "c",
+      "label": "She asks you *Come sta?* Type your two-word answer meaning \"I'm fine\" (verb + adverb).",
+      "type": "text",
+      "accept": [
+        "sto bene",
+        "Sto bene",
+        "sto bene."
+      ]
+    }
+  ],
+  "solution_md": "## Why\n\nFSI's Preliminary Lesson (PDF 26-31) teaches *Buongiorno, signora, come sta?* with the answer *Sto bene, grazie.* *Sta* goes with **Lei** (formal you) and *sto* with **io**. In writing, *Lei* is sometimes capitalised as a mark of respect, but the Accademia della Crusca says this is optional and no linguistic rule requires it. In the Lesson II culture notes (PDF 51-53) *ciao* is used only with someone you address with **tu**, and *Come stai?* belongs to that friendly register.\n\n## Why it matters\n\nChoosing Lei or tu sets the verb form and the whole tone. Using *tu* with a stranger or a landlady is a register mistake that the notes warn against by tying *ciao* to *tu*.\n\n## Common mistakes\n\n- Answering *Come sta?* with *Sta bene* (that is the answer about a third person).\n- Using *Come stai?* with Lei.\n- Writing *Sto* as the question: *sto* is the I-form.\n\n## Takeaway\n\nLei takes *sta*, I take *sto*, and *ciao* is only for tu. Source: references/markdown/italian/fsi-italian-fast-vol1-part1.md, Preliminary Lesson (PDF 26-32) and Lesson II cultural notes (PDF 51-53).",
+  "examples": [
+    {
+      "title": "A greeting course from a diplomatic training school",
+      "what_happened": "The FSI Italian FAST course comes from the US Foreign Service Institute, which trains diplomatic staff, and was first published in 1992. Its first lesson drills greetings such as the formal exchange practised here.",
+      "why_it_matters": "The download page only describes the course in general terms; it does not say which greetings are taught. The formal-versus-informal rules come from the course text.",
+      "source_title": "FSI Italian FAST Course (download page)",
+      "url": "https://www.fsi-language-courses.org/fsi-italian-fast-course/",
+      "ref": "references/markdown/real-world-cases.md#fsi-italian-fast-course",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "The Accademia della Crusca on choosing tu or lei",
+      "what_happened": "In a 2025 language-advice page, the Accademia della Crusca says speakers use tu or lei reciprocally, that the choice depends on familiarity, and that moving from lei to tu normally happens on the proposal of the person seen as superior. It says asymmetric use is normal between teacher and student.",
+      "why_it_matters": "It confirms that Lei versus tu is a real, current social choice. The page does not mention ciao, Come sta? or stare. It also says the capital letter in Lei is optional, so the capital is a courtesy convention, not a rule.",
+      "source_title": "Tu, lei, voi: quale pronome scegliere per rivolgersi a qualcuno? (Accademia della Crusca)",
+      "url": "https://accademiadellacrusca.it/it/consulenza/emtu-lei-voiem-quale-pronome-scegliere-per-rivolgersi-a-qualcuno/41840",
+      "ref": "references/markdown/real-world-cases.md#crusca-tu-lei-voi-2025",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/italian-foundations.md",
+    "references/markdown/italian/fsi-italian-fast-vol1-part1.md",
+    "references/markdown/real-world-cases.md#fsi-italian-fast-course"
+  ]
+}

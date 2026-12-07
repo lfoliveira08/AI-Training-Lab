@@ -1,0 +1,62 @@
+{
+  "id": "italian-sounds-c-g-gli-accents",
+  "number": 13,
+  "title": "Hard C, Soft C, and a Grave Accent",
+  "difficulty": "Easy",
+  "concepts": ["italian-foundations"],
+  "tags": ["pronunciation", "spelling", "accents"],
+  "statement_md": "You are reading signs and a hotel form aloud in Italy. Use the pronunciation rules from the FSI course's \"Before We Begin\" section.\n\n**Example.** *giorno* starts with the \"j\" sound, because *g* before *i* is soft.\n\n**Constraints.** Answer from the FSI rules, not from other languages.",
+  "hints": [
+    "Look at the letter that comes right after the c. Different vowels (and an h) change its sound.",
+    "A word stressed on its very last vowel has a special written mark, shown in the course by *papà*."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Which words have the hard \"k\" sound for the c (or ch)?",
+      "type": "multi",
+      "options": ["casa", "che", "ufficio", "c'è"],
+      "answer": [0, 1]
+    },
+    {
+      "id": "b",
+      "label": "How is *gli* pronounced in *bagagli*?",
+      "type": "choice",
+      "options": ["Like \"lli\" in \"million\"", "Like \"gl\" in \"glue\"", "Like \"ny\" in \"onion\"", "Like \"j\" in \"jam\""],
+      "answer": 0
+    },
+    {
+      "id": "c",
+      "label": "Which word is correctly written with a grave accent because it is stressed on the final vowel?",
+      "type": "choice",
+      "options": ["papà", "caffe'", "casà", "banco"],
+      "answer": 0
+    }
+  ],
+  "solution_md": "## Why\n\nThe FSI \"Before We Begin\" section (PDF 15-17) gives these rules. **c before a/o/u** is \"k\" (*casa*), and **ch before e/i** is also \"k\" (*che, chi*). **c before e/i** and *ci* is the \"ch\" of \"church\" (*ufficio*, *c'è*). **gli** sounds like the \"lli\" in \"million\" (*bagagli*), while **gn** is the \"ny\" of \"onion\" (*signora*). A word stressed on its final vowel takes a **grave accent** (*papà*; PDF 17).\n\n## Why it matters\n\nTwo letters can hide two very different sounds, so spelling tells you how to say a word. The same page also notes that double letters (*annesso* vs *anello*) are one held, energetic sound, so doubles change the sound as well as the spelling.\n\n## Common mistakes\n\n- Reading *ufficio* with a \"k\" because the c looks like *casa*: the following *i* makes it soft.\n- Confusing *gli* (\"lli\") with *gn* (\"ny\").\n- Writing an apostrophe in place of the accent.\n\n## Takeaway\n\nLook at the vowel after c and g, remember that h makes it hard again, and mark final-vowel stress with a grave accent. Source: references/markdown/italian/fsi-italian-fast-vol1-part1.md, \"Front matter: Before We Begin\" (PDF 15-17).",
+  "examples": [
+    {
+      "title": "The FSI course teaches these rules before Lesson 1",
+      "what_happened": "The FSI Italian FAST course is published by the US Foreign Service Institute, first in 1992, for learners with limited study time. Its student text opens with a pronunciation section (the learner's copy shows it on PDF pages 15-17).",
+      "why_it_matters": "The download page does not itself describe pronunciation rules; the rules come from the course text. The page only confirms what the course is and where it comes from.",
+      "source_title": "FSI Italian FAST Course (download page)",
+      "url": "https://www.fsi-language-courses.org/fsi-italian-fast-course/",
+      "ref": "references/markdown/real-world-cases.md#fsi-italian-fast-course",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "The final-vowel accent rule in a reference grammar",
+      "what_happened": "Treccani's encyclopedia entry on the acute and grave accent says that in words stressed on the last syllable the written accent is mandatory, and that final a, i and u take the grave by convention. Its examples include libertà, sarà, partì and più, and, with e, perché (acute) and caffè (grave).",
+      "why_it_matters": "This confirms in an institutional grammar the rule the FSI course shows with papà. The page covers written accents only, not the sounds of c, g or gli, and it does not mention the apostrophe.",
+      "source_title": "Accento, acuto o grave (Treccani, La grammatica italiana)",
+      "url": "https://www.treccani.it/enciclopedia/acuto-o-grave-accento_(La-grammatica-italiana)/",
+      "ref": "references/markdown/real-world-cases.md#treccani-accento-grave-acuto",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/italian-foundations.md",
+    "references/markdown/italian/fsi-italian-fast-vol1-part1.md",
+    "references/markdown/real-world-cases.md#fsi-italian-fast-course"
+  ]
+}

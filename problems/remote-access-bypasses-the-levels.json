@@ -1,0 +1,107 @@
+{
+  "id": "remote-access-bypasses-the-levels",
+  "number": 12,
+  "title": "The Remote Path Around the Levels",
+  "difficulty": "Hard",
+  "concepts": ["purdue-model", "modbus-defense-in-depth"],
+  "tags": ["purdue", "remote-access", "vpn", "incidents"],
+  "statement_md": "A water plant lets its vendor connect by VPN. The VPN endpoint sits on the corporate network, and a remote-desktop rule lets the vendor reach the Level 2 HMI directly, which can write to PLCs over Modbus TCP port 502. A reviewer says the Purdue levels exist on the diagram but this path ignores them.\n\nThree real cases are in the references: in Oldsmar, Florida (2021) an intruder with remote access to the plant's computer system changed the sodium hydroxide level from 100 ppm to 11,100 ppm; in Ukraine (2015) actors operated breakers remotely over VPN connections; in TRITON (2017) the attacker had remote access to a Windows SIS engineering workstation.\n\n**Example.** The sample reference says traffic crosses levels only through a DMZ.\n\n**Constraints.** Use only what the sources state; part c asks what a source does NOT say.",
+  "hints": [
+    "Compare the vendor path with the rule: enterprise to Level 2 without passing through the DMZ.",
+    "The Dragos article says remote access systems typically live in the DMZ and recommends multi-factor authentication for them.",
+    "For part d, divide the new value by the old value."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "What exactly violates the sample reference's rule?",
+      "type": "choice",
+      "options": [
+        "The vendor uses a VPN at all",
+        "Traffic reaches Level 2 from the corporate side without crossing the DMZ",
+        "The HMI is placed at Level 2",
+        "Modbus TCP uses port 502"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "b",
+      "label": "Which changes are supported by the sources? (select all that apply)",
+      "type": "multi",
+      "options": [
+        "End the vendor session in a remote access system in the DMZ and require multi-factor authentication (Dragos)",
+        "Avoid persistent vendor connections and keep remote access limited and operator-controlled (CISA Ukraine alert)",
+        "Application whitelisting on HMI computers (CISA Ukraine alert)",
+        "Open port 502 to the vendor VPN address pool so the vendor can write directly to PLCs",
+        "Move the PLCs to Level 4 so the vendor can reach them"
+      ],
+      "answer": [0, 1, 2]
+    },
+    {
+      "id": "c",
+      "label": "What does the Mandiant TRITON report NOT state?",
+      "type": "choice",
+      "options": [
+        "That the attacker had remote access to an SIS engineering workstation",
+        "That the malware was disguised as the Triconex Trilog application",
+        "How the attacker first got remote access",
+        "That some controllers entered a failed safe state"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "d",
+      "label": "By what whole-number factor did the Oldsmar sodium hydroxide level rise (11,100 ppm divided by 100 ppm)?",
+      "type": "number",
+      "answer": 111,
+      "base": 10
+    }
+  ],
+  "solution_md": "## Why\n\n**a.** The reference rule is that traffic crosses levels only through a DMZ. A corporate VPN straight to the Level 2 HMI skips it. A VPN as such is not the problem; Dragos lists VPN access as a boundary bypass because it can skip the DMZ, and says remote access systems typically live in the DMZ.\n\n**b.** Dragos supports ending remote sessions in the DMZ with multi-factor authentication. The CISA Ukraine alert recommends limited, operator-controlled remote access with no persistent vendor connections, and application whitelisting on HMI computers. Opening port 502 to a VPN pool widens exposure, and the reference says 502 should be reachable only from the Level 2 HMI. Moving PLCs to Level 4 inverts the model.\n\n**c.** Mandiant says the attacker had remote access to the workstation, but not how access was first obtained, not the plant's name and not how many controllers were affected.\n\n**d.** 11,100 / 100 = 111. The Route Fifty article describes this as more than a 100-fold increase.\n\n## Why it matters\n\nIn all three cases the sources describe remote access as the way in, and none describes the attacker defeating a protocol. A level diagram only protects if every remote path respects it. The sources do not say these plants lacked a DMZ; do not assume that.\n\n## Common mistakes\n\n- Blaming the protocol or the port number instead of the path.\n- Assuming the Oldsmar, Ukraine or TRITON articles describe the plants' network layouts. They do not.\n- Treating a VPN as automatically safe or automatically unsafe; the issue is where it terminates and who controls it.\n\n## Takeaway\n\nRemote access is where the Purdue separation most often leaks: terminate it in the DMZ, limit it, and authenticate it strongly.",
+  "examples": [
+    {
+      "title": "Oldsmar 2021: remote access to a plant computer",
+      "what_happened": "An intruder with remote access to a water plant's computer system changed the sodium hydroxide level from 100 ppm to 11,100 ppm. The operator saw it and reversed it within minutes.",
+      "why_it_matters": "It shows what a remote path to an operator-level system can do. The article does not say which remote-access software or entry route was involved, so its link to the Purdue levels is an analogy.",
+      "source_title": "Hackers Tried to Poison a City's Drinking Water Supply, Officials Say (Route Fifty)",
+      "url": "https://www.route-fifty.com/digital-government/2021/02/hackers-tried-poison-citys-supply-drinking-water-officials-say/171957/",
+      "ref": "references/markdown/real-world-cases.md#oldsmar-2021",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Ukraine 2015: remote operation over VPN",
+      "what_happened": "CISA reports actors remotely operated breakers using remote administration tools or remote ICS client software over VPN connections, and the companies believe the actors obtained legitimate credentials beforehand.",
+      "why_it_matters": "The alert recommends limited, operator-controlled remote access, no persistent vendor connections and multi-factor authentication where possible. It does not use the word segmentation.",
+      "source_title": "CISA ICS alert IR-ALERT-H-16-056-01",
+      "url": "https://cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "ref": "references/markdown/real-world-cases.md#ukraine-2015",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "TRITON 2017: remote access to an engineering workstation",
+      "what_happened": "Mandiant reports the attacker had remote access to a Windows SIS engineering workstation and used it to deploy TRITON to Triconex safety controllers.",
+      "why_it_matters": "It shows a remote foothold reaching the safety layer. The report does not say how the access was first obtained.",
+      "source_title": "Attackers Deploy New ICS Attack Framework TRITON (Mandiant)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton",
+      "ref": "references/markdown/real-world-cases.md#triton-2017",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Where remote access belongs",
+      "what_happened": "The Dragos article lists VPN-based remote access as a boundary bypass and says remote access systems typically reside in the DMZ, with multi-factor authentication recommended.",
+      "why_it_matters": "It gives the architectural fix. It does not describe jump hosts or specific rules.",
+      "source_title": "Enhancing ICS Security with OT Network Segmentation (Dragos)",
+      "url": "https://www.dragos.com/blog/improving-ics-ot-security-perimeters-with-network-segmentation",
+      "ref": "references/markdown/real-world-cases.md#dragos-segmentation-2022",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/purdue-model.md",
+    "references/markdown/sample-ot-segmentation.md",
+    "references/markdown/real-world-cases.md#oldsmar-2021",
+    "references/markdown/real-world-cases.md#ukraine-2015",
+    "references/markdown/real-world-cases.md#triton-2017",
+    "references/markdown/real-world-cases.md#dragos-segmentation-2022"
+  ]
+}

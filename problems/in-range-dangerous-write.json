@@ -1,0 +1,89 @@
+{
+  "id": "in-range-dangerous-write",
+  "number": 6,
+  "title": "The Dangerous Write That Passes Every Filter",
+  "difficulty": "Medium",
+  "concepts": [
+    "modbus-defense-in-depth"
+  ],
+  "tags": [
+    "dpi",
+    "process-safety",
+    "monitoring"
+  ],
+  "statement_md": "A Modbus-aware firewall permits only function code `0x06` from the HMI to **registers 100-109**. Register 105 holds a chemical dosing setpoint, normally around 750.\n\nThrough the compromised HMI, the attacker writes **9999** to register 105. The firewall sees: allowed source, allowed function code, allowed register. It passes the frame.\n\n**Example.** `00 0A 00 00 00 06 01 06 00 69 27 0F`: unit 1, write register `0x0069` (105) = `0x270F` (9999).",
+  "hints": [
+    "The firewall checks *who, what and where*. What does it not know about?",
+    "Look for controls that know about the **physical process**, not just the protocol.",
+    "Re-read what actually limited the harm at Oldsmar."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Does the Modbus-aware firewall block this write?",
+      "type": "choice",
+      "options": [
+        "Yes, 9999 is out of range",
+        "No, it matches every allowed field",
+        "Only if TLS is enabled",
+        "Yes, writes are always blocked"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "b",
+      "label": "Which controls could stop or limit the damage? Select all that apply.",
+      "type": "multi",
+      "options": [
+        "A range or rate check inside the PLC logic",
+        "An independent safety system or hardwired interlock",
+        "Alarms and an operator who watches the process",
+        "Moving Modbus from port 502 to 5020",
+        "A longer TCP keepalive"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "c",
+      "label": "At Oldsmar, what limited the harm according to the article?",
+      "type": "choice",
+      "options": [
+        "The firewall blocked the write",
+        "The operator noticed the change and reversed it",
+        "The PLC rejected the value",
+        "The attacker gave up"
+      ],
+      "answer": 1
+    }
+  ],
+  "solution_md": "## Why\n\nA protocol-aware filter judges **form**: source, function code, register range. Writing 9999 to an allowed register is *well-formed*, so it passes. Deciding that 9999 is **unsafe** needs knowledge of the physical process, so the defenses that work live closer to the process:\n\n- **Range and rate checks in the PLC logic** reject values outside what the process can safely take.\n- An **independent safety system** or hardwired interlock brings the process to a safe state regardless of what the control system is told.\n- **Alarms and an attentive operator** catch what automation misses.\n\nChanging the port or tuning TCP does not touch the problem.\n\n## Why it matters\n\nThis is why defense in depth has layers with *different* kinds of knowledge: network location, identity, protocol form, process limits, and finally physical safety. Each layer catches what the previous one cannot.\n\n## Common mistakes\n\n- Believing a smarter firewall can decide what is safe. It cannot know what dose is safe.\n- Counting on TLS: it protects the message, not the intent of an authenticated but compromised sender.\n\n## Takeaway\n\nWhen the command is valid and the sender is trusted, only process-aware limits and people stand between a bad value and the plant.",
+  "examples": [
+    {
+      "source_title": "Route Fifty, Hackers Tried to Poison a City's Drinking Water Supply (Feb 9, 2021)",
+      "url": "https://www.route-fifty.com/digital-government/2021/02/hackers-tried-poison-citys-supply-drinking-water-officials-say/171957/",
+      "ref": "references/markdown/real-world-cases.md#oldsmar-2021",
+      "accessed": "2026-12-07",
+      "title": "Oldsmar, Florida water plant, February 2021",
+      "what_happened": "The intruder raised a sodium hydroxide level from 100 ppm to 11,100 ppm (over 100 times). The operator saw the change and lowered it right away. Officials said the contaminated water would have needed up to 36 hours to reach the public and that system alerts would have notified operators first; the sheriff said the public was never in danger.",
+      "why_it_matters": "A value that was valid for the control system was stopped by a human watching the process and by alarms, not by a filter. The article does not describe the PLC logic, so it is not claimed that a range check existed."
+    },
+    {
+      "source_title": "Mandiant, Attackers Deploy New ICS Attack Framework TRITON (Dec 14, 2017)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton",
+      "ref": "references/markdown/real-world-cases.md#triton-2017",
+      "accessed": "2026-12-07",
+      "title": "TRITON malware against a safety system, December 2017",
+      "what_happened": "Mandiant describes an attacker who reprogrammed Triconex Safety Instrumented System controllers, whose job is autonomous emergency shutdown. Some controllers entered a failed safe state and shut the process down. Mandiant notes that if control systems and the SIS both fail, mechanical protections and emergency procedures are the final defense.",
+      "why_it_matters": "It shows both the value of an independent safety layer and why attackers go after it."
+    }
+  ],
+  "references": [
+    "topics/modbus-defense-in-depth.md",
+    "references/markdown/real-world-cases.md#oldsmar-2021",
+    "references/markdown/real-world-cases.md#triton-2017"
+  ]
+}

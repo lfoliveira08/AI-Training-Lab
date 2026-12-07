@@ -1,0 +1,63 @@
+{
+  "id": "modbus-port-and-protocol-id",
+  "number": 1,
+  "title": "Where Does Modbus TCP Listen?",
+  "difficulty": "Easy",
+  "concepts": [
+    "modbus-tcp-basics"
+  ],
+  "tags": [
+    "port",
+    "mbap"
+  ],
+  "statement_md": "A new PLC is being added to a plant network. You need to write the firewall rule that lets the HMI reach its Modbus TCP service, and you want to recognise Modbus frames in a packet capture.\n\nAnswer both parts from the Modbus/TCP implementation guide.",
+  "hints": [
+    "The guide says a specific port is *registered* for Modbus and that servers must listen on it by default.",
+    "In the MBAP header, one field identifies *which protocol* is being carried. Modbus has a fixed value there."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Which TCP port is the registered Modbus/TCP port? (number)",
+      "type": "number",
+      "answer": 502
+    },
+    {
+      "id": "b",
+      "label": "What value does the MBAP Protocol Identifier hold for Modbus?",
+      "type": "choice",
+      "options": [
+        "0",
+        "1",
+        "502",
+        "The function code"
+      ],
+      "answer": 0
+    }
+  ],
+  "solution_md": "## Why\n\nThe guide (section 3.1.3) says every Modbus/TCP message is sent to **registered TCP port 502**, and section 4.1 says listening on it is **mandatory by default**. A server may additionally listen on another port, but 502 must still be available. The MBAP **Protocol Identifier** is a 2-byte field used for multiplexing; Modbus is identified by the value **0**.\n\n## Why it matters\n\nA well-known port is what lets you write a narrow firewall rule (\"HMI to PLC, TCP 502, nothing else\") and what lets monitoring tools recognise Modbus. It is also what an attacker scans for, so the rule has to be as narrow as the port is famous.\n\n## Common mistakes\n\n- Answering 5020: that is the port the lab uses so it never touches a real device. It is not the registered port.\n- Mixing up the Protocol Identifier (always 0) with the function code, which comes *after* the 7-byte header.\n\n## Takeaway\n\nPort 502 and Protocol ID 0 identify Modbus/TCP. Narrow network rules around the port are your first, and weakest, control.",
+  "examples": [
+    {
+      "title": "The specification itself",
+      "source_title": "MODBUS Messaging on TCP/IP Implementation Guide V1.0b (Modbus-IDA, 2006)",
+      "url": "https://modbus.org/modbus-specifications",
+      "ref": "references/markdown/real-world-cases.md#modbus-tcp-guide",
+      "accessed": "2026-12-07",
+      "what_happened": "Section 3.1.3 fixes the header layout and registered port 502; section 4.1 makes listening on 502 mandatory.",
+      "why_it_matters": "Every Modbus/TCP device you will meet follows this, which is why rules and monitoring can key on it."
+    },
+    {
+      "source_title": "CISA ICS alert IR-ALERT-H-16-056-01, Cyber-Attack Against Ukrainian Critical Infrastructure",
+      "url": "https://cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "ref": "references/markdown/real-world-cases.md#ukraine-2015",
+      "accessed": "2026-12-07",
+      "title": "Real advice built on the same idea: lock down ports",
+      "what_happened": "The CISA alert on the December 2015 Ukraine grid attacks recommends locking down unused ports and services and isolating ICS networks from untrusted networks.",
+      "why_it_matters": "Knowing exactly which port a protocol needs is what lets you close everything else."
+    }
+  ],
+  "references": [
+    "references/markdown/sample-modbus-basics.md",
+    "references/markdown/real-world-cases.md#modbus-tcp-guide"
+  ]
+}

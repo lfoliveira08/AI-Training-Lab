@@ -1,0 +1,73 @@
+{
+  "id": "purdue-levels-and-the-dmz",
+  "number": 8,
+  "title": "Reading the Purdue Levels",
+  "difficulty": "Easy",
+  "concepts": [
+    "purdue-model"
+  ],
+  "tags": [
+    "purdue",
+    "segmentation"
+  ],
+  "statement_md": "Your reference describes the Purdue model as: Level 0 field devices, Level 1 PLCs, Level 2 HMI/SCADA, Level 3 operations, Levels 4-5 enterprise. It says traffic crosses between levels only through a DMZ, and that Modbus TCP on port 502 should be reachable only from the Level 2 HMI.",
+  "hints": [
+    "Match each device type to the level the reference gives it.",
+    "The reference names one thing that mediates traffic between levels."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "At which level does the HMI/SCADA sit?",
+      "type": "choice",
+      "options": [
+        "Level 0",
+        "Level 1",
+        "Level 2",
+        "Level 4"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "b",
+      "label": "At which level do PLCs sit?",
+      "type": "choice",
+      "options": [
+        "Level 0",
+        "Level 1",
+        "Level 2",
+        "Level 3"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "c",
+      "label": "Per the reference, traffic crosses levels only through a(n)...",
+      "type": "choice",
+      "options": [
+        "VPN",
+        "DMZ",
+        "Load balancer",
+        "Honeypot"
+      ],
+      "answer": 1
+    }
+  ],
+  "solution_md": "## Why\n\nFrom the reference: **Level 0** field devices, **Level 1** PLCs, **Level 2** HMI/SCADA, **Level 3** operations, **Levels 4-5** enterprise; traffic crosses between levels only through a **DMZ**. The purpose is to separate control networks from corporate IT, and port 502 should be reachable only from the Level 2 HMI.\n\n## Why it matters\n\nThe model turns \"isolate the control network\" into a concrete picture of who may talk to whom. It is a map of trust: the closer to the process, the fewer parties should be able to reach it.\n\n## Common mistakes\n\n- Putting PLCs at Level 2 (they sit below the HMI).\n- Forgetting that the level diagram is a *policy*, not a guarantee: the next problems show how a legitimate path through it can be abused.\n\n## Takeaway\n\nKnow the levels, know the crossing rule, and remember the model describes where controls go, not that they exist.",
+  "examples": [
+    {
+      "source_title": "CISA ICS alert IR-ALERT-H-16-056-01, Cyber-Attack Against Ukrainian Critical Infrastructure",
+      "url": "https://cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+      "ref": "references/markdown/real-world-cases.md#ukraine-2015",
+      "accessed": "2026-12-07",
+      "title": "A real recommendation that matches the idea",
+      "what_happened": "The CISA alert recommends isolating ICS networks from untrusted networks, using data diodes for one-way communication, and permitting only real-time external connectivity when there is a business requirement.",
+      "why_it_matters": "It is the same principle as the DMZ rule: controlled, minimal crossing points between levels. The alert does not use the word Purdue and does not use the word segmentation."
+    }
+  ],
+  "references": [
+    "references/markdown/sample-ot-segmentation.md",
+    "topics/purdue-model.md",
+    "references/markdown/real-world-cases.md#ukraine-2015"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "why-attack-the-safety-system",
+  "number": 7,
+  "title": "Why Would an Attacker Target the Safety System?",
+  "difficulty": "Hard",
+  "concepts": [
+    "modbus-defense-in-depth"
+  ],
+  "tags": [
+    "safety",
+    "sis",
+    "architecture"
+  ],
+  "statement_md": "A plant has a control system that runs the process and a separate **Safety Instrumented System (SIS)** that monitors the process independently and drives it to a safe state when it becomes hazardous.\n\nAn analysis of a real incident describes an attacker who gained remote access to a Windows **SIS engineering workstation** and used it to reprogram the safety controllers.\n\nAnswer from the Mandiant TRITON analysis in your references.",
+  "hints": [
+    "What does the SIS do that the control system does not?",
+    "If a cyber attacker wants to cause physical damage, what stands between them and that goal?",
+    "Think about the design rule that keeps one compromise from defeating *both* control and safety."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "What did the attacker's malware target?",
+      "type": "choice",
+      "options": [
+        "Modbus/TCP gateways",
+        "Triconex Safety Instrumented System controllers",
+        "The corporate email server",
+        "The plant's historian database"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "b",
+      "label": "Why target the safety layer, per the analysis?",
+      "type": "choice",
+      "options": [
+        "It is the easiest system to reach",
+        "Safety controls are designed to prevent physical damage even if cyber defenses fail, so an attacker must defeat them to maximize physical impact",
+        "It stores the plant's passwords",
+        "It is the only system with remote access"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "c",
+      "label": "Which statements does the article support? Select all that apply.",
+      "type": "multi",
+      "options": [
+        "The attacker had remote access to an SIS engineering workstation",
+        "Some controllers entered a failed safe state and shut the process down",
+        "The article names the plant and its operator",
+        "The article explains how the attacker first got remote access"
+      ],
+      "answer": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "d",
+      "label": "Which design principle follows?",
+      "type": "choice",
+      "options": [
+        "Put safety logic on the same network and credentials as control for easier maintenance",
+        "Keep the safety system independent and separately protected from the control network",
+        "Remove the safety system once the firewall is configured",
+        "Disable alarms to avoid false positives"
+      ],
+      "answer": 1
+    }
+  ],
+  "solution_md": "## Why\n\nThe article says the malware (TRITON) interacts with **Triconex SIS controllers** and was deployed from a remote-accessed **SIS engineering workstation**. An SIS is an autonomous system that monitors the process and brings it to a safe state; the analysis stresses that safety controls are meant to prevent physical damage even when cyber defenses fail, so an attacker who wants **maximum physical effect** has to defeat them as well. Some controllers entered a **failed safe state** and shut the process down, which Mandiant assessed with moderate confidence as unintended. The article does **not** name the plant or explain how the first access was obtained.\n\nThe design principle that follows: keep the safety system **independent** (separate network, credentials and engineering access), so a single compromise of the control side or of a shared workstation cannot defeat both layers.\n\n## Why it matters\n\nLayers only help if they fail independently. If one remote-access path reaches both the control system and its safety controllers, you have one layer with two names.\n\n## Common mistakes\n\n- Thinking the safety layer is \"just another system\". It is the last automated barrier.\n- Treating a failed-safe shutdown as proof the defenses worked. Here it was an accident during the attacker's development.\n\n## Takeaway\n\nDefense in depth is not the number of layers but their independence, especially for the layer that prevents harm.",
+  "examples": [
+    {
+      "source_title": "Mandiant, Attackers Deploy New ICS Attack Framework TRITON (Dec 14, 2017)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton",
+      "ref": "references/markdown/real-world-cases.md#triton-2017",
+      "accessed": "2026-12-07",
+      "title": "TRITON, December 14, 2017",
+      "what_happened": "Mandiant reports an attacker with remote access to a Windows SIS engineering workstation who deployed malware disguised as the Triconex Trilog application to reprogram SIS controllers; some entered a failed safe state and shut down the process. No threat actor was named; Mandiant assessed nation-state sponsorship with moderate confidence.",
+      "why_it_matters": "It is the case that makes the independence of safety systems concrete: the safety layer itself became the target."
+    }
+  ],
+  "references": [
+    "topics/modbus-defense-in-depth.md",
+    "references/markdown/real-world-cases.md#triton-2017"
+  ]
+}

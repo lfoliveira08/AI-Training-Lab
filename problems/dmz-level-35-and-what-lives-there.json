@@ -1,0 +1,65 @@
+{
+  "id": "dmz-level-35-and-what-lives-there",
+  "number": 9,
+  "title": "Inside the Industrial DMZ",
+  "difficulty": "Easy",
+  "concepts": ["purdue-model"],
+  "tags": ["purdue", "dmz", "level-3.5"],
+  "statement_md": "Your sample reference says traffic crosses Purdue levels only through a DMZ, but it never says where the DMZ sits or what runs in it. A Dragos article on OT segmentation (added to `real-world-cases.md`) fills that gap. It says the DMZ is built with firewalls so that connections end inside it instead of passing straight through, and that it typically hosts supporting systems.\n\n**Example.** A corporate analyst wants production numbers. Instead of connecting to a Level 2 or Level 3 system, the analyst's session ends on a server in the DMZ that holds a copy of the data.\n\n**Constraints.** Answer according to the Dragos article, not general experience.",
+  "hints": [
+    "The DMZ is not one of the six numbered levels; it sits between two of them.",
+    "Think about what 'terminate' means for a connection: where does the session from the corporate side end?",
+    "The article lists systems that support maintenance, access and reporting, not systems that run the process."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "How does the article label the DMZ in the Purdue stack?",
+      "type": "choice",
+      "options": ["Level 0.5", "Level 1.5", "Level 2.5", "Level 3.5"],
+      "answer": 3
+    },
+    {
+      "id": "b",
+      "label": "What should happen to connections that come from the corporate side?",
+      "type": "choice",
+      "options": [
+        "They pass through the DMZ unchanged to the control network",
+        "They terminate in the DMZ, are inspected, and information is re-established or held for retrieval",
+        "They are encrypted by the DMZ and forwarded to Level 1",
+        "They are copied to every level at once"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "c",
+      "label": "Which of these does the article say typically live in the DMZ? (select all that apply)",
+      "type": "multi",
+      "options": [
+        "Systems that support patching",
+        "Remote access systems",
+        "Mirrored historian data and applications",
+        "The PLCs that run the process",
+        "Field sensors and actuators"
+      ],
+      "answer": [0, 1, 2]
+    }
+  ],
+  "solution_md": "## Why\n\nThe Dragos article describes the Purdue architecture as zones from Level 5 (least trusted) to Level 0 (most trusted) and calls the DMZ **level 3.5**, a zone between the levels above and below it. The DMZ is firewall-built so connections **terminate** there: they are inspected and then re-established or held for retrieval, rather than passing straight through. Typical residents are systems for **patching, remote access and mirrored historian data and applications**. PLCs (Level 1) and field devices (Level 0) belong to the process, not the DMZ.\n\n## Why it matters\n\nYour sample reference says only 'cross through a DMZ'. Knowing that the DMZ is a place where sessions end, not a pipe, is what makes the rule useful: a corporate user reads a copy, and never holds a session into the control network.\n\n## Common mistakes\n\n- Treating the DMZ as a router that forwards traffic. The article describes terminating and inspecting.\n- Placing process equipment in the DMZ because it is 'near' Level 3.\n- Over-reading the article: it does not give firewall rules, ports or per-function traffic directions.\n\n## Takeaway\n\nThe industrial DMZ is Level 3.5: a firewall-built buffer where corporate-facing sessions end and where patching, remote access and mirrored data are hosted.",
+  "examples": [
+    {
+      "title": "A vendor article that places the DMZ in the stack",
+      "what_happened": "A Dragos blog post describes a DMZ between corporate and ICS/OT networks, labelled level 3.5, where connections terminate, are inspected and are re-established. It lists patching, remote access and mirrored historian systems as typical DMZ residents.",
+      "why_it_matters": "It answers the open question in the topic note about where the DMZ sits. It is a vendor blog, not a standard, and it does not give firewall rules or ports.",
+      "source_title": "Enhancing ICS Security with OT Network Segmentation (Dragos, May 18, 2022)",
+      "url": "https://www.dragos.com/blog/improving-ics-ot-security-perimeters-with-network-segmentation",
+      "ref": "references/markdown/real-world-cases.md#dragos-segmentation-2022",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/purdue-model.md",
+    "references/markdown/sample-ot-segmentation.md",
+    "references/markdown/real-world-cases.md#dragos-segmentation-2022"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "place-systems-and-allow-flows",
+  "number": 10,
+  "title": "Place the Systems, Judge the Flows",
+  "difficulty": "Medium",
+  "concepts": ["purdue-model", "modbus-defense-in-depth"],
+  "tags": ["purdue", "firewall", "allow-list", "modbus"],
+  "statement_md": "A bottling plant has these systems: a pressure sensor (S), a PLC (P) that talks Modbus TCP on port 502, an operator HMI/SCADA station (H), a corporate ERP server (E), a corporate laptop (L), and a historian copy (D) hosted in the DMZ. Use the levels from your sample reference: Level 0 field devices, Level 1 PLCs, Level 2 HMI/SCADA, Level 3 operations, Levels 4-5 enterprise, with traffic crossing levels only through a DMZ and port 502 reachable only from the Level 2 HMI.\n\nProposed firewall flows:\n\n1. H to P on TCP 502\n2. L to P on TCP 502\n3. L to D (read production data)\n4. E to H (direct connection to the HMI)\n5. P to an internet cloud service (direct)\n\n**Example.** Flow 1 is the pattern the reference describes: the Level 2 HMI talking to the Level 1 PLC.\n\n**Constraints.** Judge each flow only by the rules in the reference and the Dragos article (the DMZ is where corporate-facing sessions end).",
+  "hints": [
+    "Ask of each flow: does it cross a level boundary, and if so, does it go through the DMZ?",
+    "The reference restricts who may reach port 502 to exactly one source.",
+    "One flow reaches a copy of the data, not the live control system."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "Which flows should be allowed? (select all that apply)",
+      "type": "multi",
+      "options": [
+        "Flow 1: H to P on TCP 502",
+        "Flow 2: L to P on TCP 502",
+        "Flow 3: L to D (read production data)",
+        "Flow 4: E to H (direct)",
+        "Flow 5: P to an internet cloud service (direct)"
+      ],
+      "answer": [0, 2]
+    },
+    {
+      "id": "b",
+      "label": "At which level does the sample reference place the only system allowed to reach port 502?",
+      "type": "choice",
+      "options": ["Level 1", "Level 2", "Level 3", "Level 4"],
+      "answer": 1
+    },
+    {
+      "id": "c",
+      "label": "Why is flow 2 wrong even if the laptop user is trusted?",
+      "type": "choice",
+      "options": [
+        "Modbus TCP only works on port 503 from laptops",
+        "The laptop is not the Level 2 HMI, and crossing from enterprise to Level 1 skips the DMZ",
+        "Laptops cannot speak TCP",
+        "The PLC would reject any connection that is not encrypted, so it would fail anyway"
+      ],
+      "answer": 1
+    }
+  ],
+  "solution_md": "## Why\n\n- **Flow 1** is allowed: the HMI (Level 2) is the one source the reference allows to reach the PLC on port 502.\n- **Flow 2** is blocked: the laptop is enterprise (Levels 4-5) and would cross straight to Level 1, skipping the DMZ and the HMI-only rule.\n- **Flow 3** is allowed: the laptop reaches a mirrored copy in the DMZ. Dragos lists mirrored historian data as a typical DMZ resident and says corporate-facing connections end there.\n- **Flow 4** is blocked: enterprise to Level 2 without the DMZ breaks the crossing rule.\n- **Flow 5** is blocked: the reference lists 'no direct internet access'.\n\nPort 502 is the Modbus TCP port; the Modbus guide in `real-world-cases.md` notes its only security mechanism is an IP allow-list, so the network policy has to carry the protection.\n\n## Why it matters\n\nEach flow is judged by two questions: does it cross a level, and does it go through the DMZ? That turns a diagram into a firewall policy.\n\n## Common mistakes\n\n- Allowing flow 2 because 'it is only read access'. Modbus has no client authentication in the guide, and the rule is about who can reach 502.\n- Rejecting flow 3 because it comes from the corporate side. It ends in the DMZ, which is the intended crossing point.\n\n## Takeaway\n\nLive control paths stay inside the lower levels; corporate users get copies in the DMZ.",
+  "examples": [
+    {
+      "title": "What the Modbus guide offers as protection",
+      "what_happened": "The Modbus/TCP implementation guide describes port 502 as mandatory by default and, for security, only a list of authorized remote IP addresses; a connection from another address is closed in the optional security mode.",
+      "why_it_matters": "Because the protocol guide offers no client authentication, restricting who can reach port 502 at the network level is the main control. The guide does not mention Purdue levels, so this is an analogy, not a statement from the guide.",
+      "source_title": "MODBUS Messaging on TCP/IP Implementation Guide V1.0b",
+      "url": "https://millenia.cars.aps.anl.gov/software/epics/Modbus_Messaging_Implementation_Guide_V1_0b.pdf",
+      "ref": "references/markdown/real-world-cases.md#modbus-tcp-guide",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Mirrored data lives in the DMZ",
+      "what_happened": "A Dragos article lists mirrored historian data and applications among systems that typically sit in the DMZ.",
+      "why_it_matters": "It supports giving corporate users a copy in the DMZ instead of access to live systems. The article does not give the specific firewall rules.",
+      "source_title": "Enhancing ICS Security with OT Network Segmentation (Dragos)",
+      "url": "https://www.dragos.com/blog/improving-ics-ot-security-perimeters-with-network-segmentation",
+      "ref": "references/markdown/real-world-cases.md#dragos-segmentation-2022",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/purdue-model.md",
+    "references/markdown/sample-ot-segmentation.md",
+    "references/markdown/real-world-cases.md#modbus-tcp-guide",
+    "references/markdown/real-world-cases.md#dragos-segmentation-2022"
+  ]
+}

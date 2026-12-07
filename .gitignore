@@ -1,0 +1,15 @@
+# Personal source material and personal progress stay local
+/references/
+/logs/
+
+# Generated website (python tools/build_site.py)
+/site/
+
+# Python / OS / editor noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+.claude/projects/
+*.swp

@@ -1,0 +1,62 @@
+{
+  "id": "italian-numbers-at-the-exchange-office",
+  "number": 14,
+  "title": "Reading Numbers at the Exchange Office",
+  "difficulty": "Easy",
+  "concepts": ["italian-foundations"],
+  "tags": ["numbers", "writing"],
+  "statement_md": "At the airport exchange office (FSI Lesson III) you see the rate board and a clerk reads amounts to you in Italian.\n\n**Example.** *quaranta* is 40.\n\n**Constraints.** Give numerals as integers with no separators.",
+  "hints": [
+    "The tens (venti, trenta, ...) drop their final vowel before *uno* and *otto*.",
+    "*cento* and *mille* are never preceded by *uno*, and *mille* changes in multiples."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "What number is *ventotto*? (number)",
+      "type": "number",
+      "answer": 28,
+      "base": 10
+    },
+    {
+      "id": "b",
+      "label": "What number is *centottanta*? (number)",
+      "type": "number",
+      "answer": 180,
+      "base": 10
+    },
+    {
+      "id": "c",
+      "label": "Which is the correct Italian word for 2000?",
+      "type": "choice",
+      "options": ["duemila", "duemille", "due cento", "mille due"],
+      "answer": 0
+    }
+  ],
+  "solution_md": "## Why\n\nIn FSI Lesson III (PDF 79-83) the number table shows *ventotto* = 28 and *centottanta* = 180 (cento + ottanta), and that tens lose their final vowel before *uno* and *otto* (*ventuno, ventotto*). In multiples *mille* becomes **mila**, so 2000 is *duemila*; the table also lists *centomila* = 100.000.\n\n## Why it matters\n\nItalian writes thousands with a period and decimals with a comma (1.000.000 = one million), so a rate board can look odd until you know the convention.\n\n## Common mistakes\n\n- Writing *ventiotto*: the vowel drops before *otto*.\n- Using *duemille*: *mille* turns into *mila* after a multiplier.\n- Reading *mille due* (1002) for 2000.\n\n## Takeaway\n\nBuild numbers from the table, drop the vowel before uno/otto, and use *mila* in multiples. Source: references/markdown/italian/fsi-italian-fast-vol1-part1.md, Lesson III \"Numbers\" and grammar notes (PDF 79-83); also Parlo italiano Unit 1, PDF 21.",
+  "examples": [
+    {
+      "title": "The course behind the lesson",
+      "what_happened": "The FSI Italian FAST course is a US government language course first published in 1992, with a preliminary lesson and 30 lessons. The learner's copy of the text teaches numbers in Lesson III, set in an airport exchange office.",
+      "why_it_matters": "The download page confirms the course's origin and structure but does not list its number rules; those come from the course text itself (lira-era amounts in the lesson are dated).",
+      "source_title": "FSI Italian FAST Course (download page)",
+      "url": "https://www.fsi-language-courses.org/fsi-italian-fast-course/",
+      "ref": "references/markdown/real-world-cases.md#fsi-italian-fast-course",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Amounts and dates in a central bank's Italian FAQ",
+      "what_happened": "Banca d'Italia's FAQ page on the new 10 euro note writes note values and dates mostly in figures (10, 5, 20, 50, 1 gennaio 2002, 12 Stati membri) and a few numbers in words, such as sei and the ordinal diciannovesimo.",
+      "why_it_matters": "It shows that real Italian texts mix numerals and number words, so you need to read both. The page is a banknote FAQ, not a language lesson, and says nothing about exchange offices or how to pronounce numbers.",
+      "source_title": "FAQ - La nuova banconota da 10 euro (Banca d'Italia)",
+      "url": "https://www.bancaditalia.it/compiti/emissione-euro/banconote/faq-10-euro/index.html",
+      "ref": "references/markdown/real-world-cases.md#bancaditalia-faq-10-euro",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/italian-foundations.md",
+    "references/markdown/italian/fsi-italian-fast-vol1-part1.md",
+    "references/markdown/real-world-cases.md#fsi-italian-fast-course"
+  ]
+}

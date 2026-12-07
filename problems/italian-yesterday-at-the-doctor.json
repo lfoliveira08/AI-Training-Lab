@@ -1,0 +1,88 @@
+{
+  "id": "italian-yesterday-at-the-doctor",
+  "number": 18,
+  "title": "Yesterday at the Doctor's: Past and Negation",
+  "difficulty": "Hard",
+  "concepts": ["italian-foundations"],
+  "tags": ["passato prossimo", "negation", "participles", "essere vs avere"],
+  "statement_md": "A woman describes her day in Italian. Combine the rules for the passato prossimo (with *avere* or *essere*), irregular participles and double negatives from *Parlo italiano* Units 2 and 3.\n\n**Example.** *Ho telefonato* (I phoned) is *avere* + a regular -are participle.\n\n**Constraints.** The speaker is female. Use only forms taught in the notes.",
+  "hints": [
+    "Verbs of movement or change take *essere*, and the participle then agrees with the subject.",
+    "*dormire* is an exception named in the notes, and some irregular participles (like *fare*) must simply be learned.",
+    "Italian keeps both negatives: *non* before the verb and *mai* or *niente* after it."
+  ],
+  "parts": [
+    {
+      "id": "a",
+      "label": "\"Yesterday I (f.) went to the doctor.\" Which sentence is correct?",
+      "type": "choice",
+      "options": [
+        "Ieri sono andata dal medico.",
+        "Ieri ho andata dal medico.",
+        "Ieri sono andato dal medico.",
+        "Ieri ho andato dal medico."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "b",
+      "label": "Which of these are correct passato prossimo forms?",
+      "type": "multi",
+      "options": [
+        "Ho dormito poco.",
+        "Sono dormito poco.",
+        "Ho preso la medicina.",
+        "Sono nato a Tunisi.",
+        "Ho nato a Tunisi."
+      ],
+      "answer": [0, 2, 3]
+    },
+    {
+      "id": "c",
+      "label": "Type the irregular past participle of *fare*.",
+      "type": "text",
+      "accept": ["fatto", "Fatto"]
+    },
+    {
+      "id": "d",
+      "label": "Type the Italian for \"I never do anything\" (the book's own sentence).",
+      "type": "text",
+      "accept": ["non faccio mai niente", "Non faccio mai niente", "non faccio mai niente."]
+    }
+  ],
+  "solution_md": "## Why\n\nParlo italiano Unit 3 (PDF p. 35, 39, 43): the passato prossimo is the present of *avere* + past participle (*ho telefonato*, *ho dormito*). Verbs of movement or change take *essere* and the participle agrees with the subject (*sono andata* for a woman); *dormire* is the stated exception and takes *avere*. Irregular participles listed include *fare: fatto*, *prendere: preso*, and *nascere: nato* (taken with *essere* in the book's examples), so *Ho preso* and *Sono nato* are right while *Sono dormito* and *Ho nato* are not. *da* + *il* = *dal* (Unit 1, PDF p. 14). Negation (Unit 2, PDF p. 29): *non* goes directly before the verb and *mai/niente* come after it, giving *Non faccio mai niente*.\n\n## Why it matters\n\nTelling a doctor or an employer what happened requires the past tense and a correct choice of auxiliary. Agreement on the participle also shows who did it.\n\n## Common mistakes\n\n- Using *avere* with *andare* (*ho andata*).\n- Forgetting that the participle agrees (*andato* for a woman).\n- Dropping *non* because of *mai*, as English would.\n\n## Takeaway\n\nChoose the auxiliary first, then the participle, and keep both negative words. Source: references/markdown/italian/parlo-italiano-part1.md, Unit 3 grammar (PDF p. 35, 39, 43) and Unit 2 grammar (PDF p. 29).",
+  "examples": [
+    {
+      "title": "Why a diplomatic-training course teaches everyday verbs",
+      "what_happened": "The FSI Italian FAST course is described on its download page as focused on practical, everyday language for living, working or traveling in Italy. The passato prossimo rules used here come from the other source, the Parlo italiano book.",
+      "why_it_matters": "The page says nothing about past tenses, so this is only context for what the learner's FSI materials aim at, not evidence about the grammar.",
+      "source_title": "FSI Italian FAST Course (download page)",
+      "url": "https://www.fsi-language-courses.org/fsi-italian-fast-course/",
+      "ref": "references/markdown/real-world-cases.md#fsi-italian-fast-course",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Passato prossimo with essere and avere on a Banca d'Italia page",
+      "what_happened": "Banca d'Italia's 10 euro FAQ uses the passato prossimo with essere and with avere: Le banconote e monete in euro sono state introdotte il 1 gennaio 2002, and ha iniziato a circolare il 2 maggio 2013.",
+      "why_it_matters": "It shows both auxiliaries in real official Italian. The page is not about doctors or the verbs andare, dormire or fare.",
+      "source_title": "FAQ - La nuova banconota da 10 euro (Banca d'Italia)",
+      "url": "https://www.bancaditalia.it/compiti/emissione-euro/banconote/faq-10-euro/index.html",
+      "ref": "references/markdown/real-world-cases.md#bancaditalia-faq-10-euro",
+      "accessed": "2026-12-07"
+    },
+    {
+      "title": "Non before the verb, alcun after it, on a Banca d'Italia service page",
+      "what_happened": "Banca d'Italia's page on checking suspect banknotes says Se è falsa, non riceverà alcun rimborso: the negation non stands before the verb and alcun comes after it.",
+      "why_it_matters": "It shows the same double-negative pattern as non faccio mai niente. The sentence is in the future tense and the page is a public service notice, not a language lesson.",
+      "source_title": "Verifica delle banconote sospette di falsità (Banca d'Italia)",
+      "url": "https://www.bancaditalia.it/servizi-cittadino/servizi/banconote-sospette/index.html",
+      "ref": "references/markdown/real-world-cases.md#bancaditalia-banconote-sospette",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "references": [
+    "topics/italian-foundations.md",
+    "references/markdown/italian/parlo-italiano-part1.md",
+    "references/markdown/real-world-cases.md#fsi-italian-fast-course"
+  ]
+}
