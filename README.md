@@ -64,7 +64,7 @@ Open <http://127.0.0.1:8765>. The badge in the top-right corner says `logging: o
 | Practice problems and spaced review | `problem-setter` | sonnet |
 | Bulk reading of big PDFs and books | `reference-scout` | haiku |
 
-When unsure between two tiers the cheaper one is chosen and escalated on failure. Details: [Agents and routing](../../wiki/Agents-and-Routing).
+When unsure between two tiers the cheaper one is chosen and escalated on failure. Details: [Agents and routing](wiki/Agents-and-Routing.md).
 
 ## Repository layout
 
@@ -100,7 +100,7 @@ The repository ships with working example material so you can try everything str
 
 ## Documentation
 
-The wiki has the full guide: [Home](../../wiki), [Getting started](../../wiki/Getting-Started), [Architecture](../../wiki/Architecture), [Agents and routing](../../wiki/Agents-and-Routing), [Logging and hooks](../../wiki/Logging-and-Hooks), [Problems and judging](../../wiki/Problems-and-Judging), [Mastery and review](../../wiki/Mastery-and-Review), [Adding your own content](../../wiki/Adding-Your-Own-Content), [Security notes](../../wiki/Security-Notes) and [FAQ](../../wiki/FAQ). The same pages live in [`wiki/`](wiki/) in this repository.
+The full guide is in [`wiki/`](wiki/Home.md): [Getting started](wiki/Getting-Started.md), [Architecture](wiki/Architecture.md), [Agents and routing](wiki/Agents-and-Routing.md), [Logging and hooks](wiki/Logging-and-Hooks.md), [Problems and judging](wiki/Problems-and-Judging.md), [Mastery and review](wiki/Mastery-and-Review.md), [Adding your own content](wiki/Adding-Your-Own-Content.md), [Security notes](wiki/Security-Notes.md) and [FAQ](wiki/FAQ.md). The same pages can be published as the GitHub wiki.
 
 ## License
 
