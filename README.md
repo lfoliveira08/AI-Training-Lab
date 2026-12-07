@@ -9,6 +9,7 @@
 | | |
 |---|---|
 | **Model routing** | Every request is classified and sent to a specialist agent pinned to a model: haiku for lookups and bulk reading, sonnet for normal explanations, labs and problems, opus for hard reasoning. Escalation rules re-run a request one tier up when an agent is unsure. Each decision is logged. |
+| **Any LLM vendor** | `tools/router.py` runs the same routing, grounding, escalation and logging against Anthropic, OpenAI or Gemini (or a mix) from one config file, without Claude Code. See [Multi-provider router](wiki/Multi-Provider-Router.md). |
 | **Grounded in your sources** | Answers cite `references/<file>` and a page or section. If nothing relevant exists, the answer says so and labels itself "general knowledge". |
 | **One website, one page per concept** | A home page, a training page per concept (note, lab, reflection box, activity), a lab page behind a short tutorial, and a problems page. Everything is generated from your notes and logs. |
 | **LeetCode-style problems** | Numbered problems with Easy/Medium/Hard, hints, multi-part answers and instant judging on a local server. Answers are never shipped to the browser: the solution, the explanation of *why* and the real-world examples unlock only after you solve the problem (or give up after an attempt). |
@@ -73,7 +74,9 @@ CLAUDE.md          orchestration rules, routing table, logging rules (read by Cl
 .claude/agents/    model-pinned specialist agents
 .claude/commands/  /study /lab /quiz /ingest /progress
 .claude/hooks/     Stop hook that blocks a turn if logs are stale or problems are invalid
-tools/             build_site.py (generator), serve.py (local server + judge), check_problems.py
+tools/             build_site.py (generator), serve.py (local server + judge), check_problems.py,
+                   router.py (provider-agnostic router), test_router.py
+router.config.json tiers and models per provider profile
 topics/            one note per concept, with citations
 labs/              hands-on labs and the shared tutorial (TUTORIAL.md)
 problems/          one JSON per problem: statement, answers, explanation, real examples
@@ -100,7 +103,7 @@ The repository ships with working example material so you can try everything str
 
 ## Documentation
 
-The full guide is in [`wiki/`](wiki/Home.md): [Getting started](wiki/Getting-Started.md), [Architecture](wiki/Architecture.md), [Agents and routing](wiki/Agents-and-Routing.md), [Logging and hooks](wiki/Logging-and-Hooks.md), [Problems and judging](wiki/Problems-and-Judging.md), [Mastery and review](wiki/Mastery-and-Review.md), [Adding your own content](wiki/Adding-Your-Own-Content.md), [Security notes](wiki/Security-Notes.md) and [FAQ](wiki/FAQ.md). The same pages can be published as the GitHub wiki.
+The full guide is in [`wiki/`](wiki/Home.md): [Getting started](wiki/Getting-Started.md), [Architecture](wiki/Architecture.md), [Agents and routing](wiki/Agents-and-Routing.md), [Multi-provider router](wiki/Multi-Provider-Router.md), [Logging and hooks](wiki/Logging-and-Hooks.md), [Problems and judging](wiki/Problems-and-Judging.md), [Mastery and review](wiki/Mastery-and-Review.md), [Adding your own content](wiki/Adding-Your-Own-Content.md), [Security notes](wiki/Security-Notes.md) and [FAQ](wiki/FAQ.md). The same pages can be published as the GitHub wiki.
 
 ## License
 

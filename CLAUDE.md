@@ -80,3 +80,7 @@ Run `python tools/serve.py`, then open `http://127.0.0.1:8765`. Every concept ge
 - File names: lowercase-kebab-case. Dates: ISO `YYYY-MM-DD`.
 - Language: reply in the language the user writes in (English or Portuguese).
 - Never delete or modify anything in `references/`. Adding converted files to `references/markdown/` is fine.
+
+## Other LLM providers
+
+`tools/router.py` plus `router.config.json` reproduce the routing, grounding, escalation and logging for Anthropic, OpenAI and Gemini without Claude Code (`python tools/router.py --help`). Inside Claude Code keep using the agents above; the router is for running the same workflow from a terminal on another vendor.

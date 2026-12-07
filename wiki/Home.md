@@ -7,6 +7,7 @@ AI Training Lab turns Claude Code into a study environment: your own sources in,
 - [Getting started](Getting-Started): install, first run, first concept.
 - [Architecture](Architecture): how the pieces fit together.
 - [Agents and routing](Agents-and-Routing): which model handles which request, and escalation.
+- [Multi-provider router](Multi-Provider-Router): run the same workflow on OpenAI, Gemini or a mix.
 - [Logging and hooks](Logging-and-Hooks): what is logged, where, and how the Stop hooks enforce it.
 - [Problems and judging](Problems-and-Judging): the problem format, how answers are judged, how solutions unlock.
 - [Mastery and review](Mastery-and-Review): points, mastery, the spaced-review schedule.

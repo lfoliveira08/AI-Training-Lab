@@ -10,7 +10,7 @@
 
 **Why is there no references/ or logs/ folder?** They are private and git-ignored. Create them as described in [Getting started](Getting-Started).
 
-**Can I change the models?** Yes. Edit the `model:` line in an agent's file in `.claude/agents/`.
+**Can I change the models?** Yes. In Claude Code, edit the `model:` line in an agent's file in `.claude/agents/`. To use OpenAI or Gemini, see the [Multi-provider router](Multi-Provider-Router).
 
 **How do I reset my progress?** Delete `logs/events.jsonl` and recreate `logs/progress.md` from `templates/logs/progress.md`, then run `python tools/build_site.py`.
 
